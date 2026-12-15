@@ -1,0 +1,4 @@
+# Arquivos de desenvolvimento e referência não vão para produção.
+referencias/
+tools/
+*.ps1

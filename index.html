@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ajustes</title>
+  <meta name="description" content="Escolha a versão de Ajustes para iPhone ou Mac." />
+  <meta name="theme-color" content="#000000" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" type="image/png" sizes="32x32" href="iphone/icons/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="iphone/icons/icon-180.png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000;
+      --card: #1c1c1e;
+      --card-hover: #2c2c2e;
+      --text: #f5f5f7;
+      --muted: #98989f;
+      --blue: #0a84ff;
+      --line: rgba(255, 255, 255, 0.08);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: max(28px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(circle at 16% 8%, rgba(10, 132, 255, 0.14), transparent 32%),
+        radial-gradient(circle at 88% 90%, rgba(255, 255, 255, 0.06), transparent 30%),
+        #000;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 760px;
+      text-align: center;
+    }
+
+    .app-icon {
+      display: block;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 18px;
+      border-radius: 21px;
+      box-shadow: 0 16px 46px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 7vw, 54px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -1.4px;
+    }
+
+    .subtitle {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: clamp(14px, 2.2vw, 16px);
+      line-height: 1.4;
+      letter-spacing: -0.15px;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 34px;
+      text-align: left;
+    }
+
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-height: 132px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--card);
+      color: inherit;
+      text-decoration: none;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .choice:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      background: var(--card-hover);
+      transform: translateY(-1px);
+    }
+
+    .choice:active {
+      transform: translateY(0);
+    }
+
+    .choice-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(180deg, #42a9ff 0%, #0a84ff 100%);
+      color: #fff;
+    }
+
+    .choice-icon svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .choice-copy {
+      min-width: 0;
+      padding-top: 1px;
+    }
+
+    .choice-kicker {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .choice-title {
+      display: block;
+      margin-top: 3px;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 24px;
+      letter-spacing: -0.3px;
+    }
+
+    .choice-copy p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.35;
+      letter-spacing: -0.05px;
+    }
+
+    .install-note {
+      margin: 30px auto 0;
+      max-width: 560px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: #7c7c82;
+      font-size: 12px;
+      line-height: 1.5;
+      letter-spacing: -0.02px;
+    }
+
+    .install-note strong {
+      color: #a8a8ae;
+      font-weight: 500;
+    }
+
+    @media (max-width: 600px) {
+      .choices {
+        grid-template-columns: 1fr;
+        margin-top: 28px;
+      }
+
+      .choice {
+        min-height: 112px;
+        padding: 18px;
+      }
+
+      .install-note {
+        margin-top: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <img class="app-icon" src="iphone/icons/icon-192.png" alt="" width="92" height="92" />
+    <h1>Ajustes</h1>
+    <p class="subtitle">Escolha a versão deste dispositivo.</p>
+
+    <div class="choices">
+      <a class="choice" href="iphone/">
+        <span class="choice-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="6.4" y="2.5" width="11.2" height="19" rx="3" stroke="currentColor" stroke-width="1.7" />
+            <path d="M10.4 5.2h3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M12 18.3h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="choice-copy">
+          <span class="choice-kicker">iPhone</span>
+          <span class="choice-title">Abrir Ajustes</span>
+          <p>Bateria e Saúde da Bateria, em modo escuro.</p>
+        </span>
+      </a>
+
+      <a class="choice" href="mac/">
+        <span class="choice-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="4.1" y="4.3" width="15.8" height="11.2" rx="1.7" stroke="currentColor" stroke-width="1.6" />
+            <path d="M2.2 18.4h19.6l-1.4 1.9H3.6z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="choice-copy">
+          <span class="choice-kicker">Mac</span>
+          <span class="choice-title">Abrir Ajustes</span>
+          <p>Geral, Bateria e AppleCare e Garantia.</p>
+        </span>
+      </a>
+    </div>
+
+    <p class="install-note">
+      <strong>iPhone:</strong> abra no Safari, toque em Compartilhar e escolha Adicionar à Tela de Início.<br />
+      <strong>Mac:</strong> instale pelo navegador e fixe o app na Dock.
+    </p>
+  </main>
+</body>
+</html>

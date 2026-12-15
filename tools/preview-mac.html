@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Preview macOS 1180×760</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #101012; }
+    .stage { position: absolute; inset: 0; display: grid; place-items: center; }
+    .frame { position: relative; overflow: hidden; border-radius: 12px; background: #1c1c1e; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65); }
+    iframe { display: block; width: 1180px; height: 760px; border: 0; background: #1c1c1e; transform-origin: top left; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="frame">
+      <iframe src="http://127.0.0.1:4173/mac/" title="Ajustes no macOS"></iframe>
+    </div>
+  </div>
+  <script>
+    const frame = document.querySelector(".frame");
+    const iframe = document.querySelector("iframe");
+    function fit() {
+      const scale = Math.min((innerWidth - 32) / 1180, (innerHeight - 32) / 760, 1);
+      frame.style.width = 1180 * scale + "px";
+      frame.style.height = 760 * scale + "px";
+      iframe.style.transform = "scale(" + scale + ")";
+    }
+    addEventListener("resize", fit);
+    fit();
+  </script>
+</body>
+</html>

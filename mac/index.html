@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ajustes</title>
+  <meta name="description" content="Ajustes — réplica do Ajustes do Sistema do macOS." />
+  <meta name="theme-color" content="#1c1c1e" />
+  <meta name="color-scheme" content="dark" />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Ajustes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <script>
+    if (
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true
+    ) {
+      document.documentElement.classList.add("is-standalone");
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 4.8 16.2 12 9 19.2" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4.8 7.8 12 15 19.2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-forward" viewBox="0 0 24 24"><path d="M9 4.8 16.2 12 9 19.2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.4" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="m15.4 15.4 5 5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.7 8.7C5.6 5.9 8.8 4.4 12 4.4s6.4 1.5 9.3 4.3M5.6 12c1.9-1.8 4-2.7 6.4-2.7s4.5.9 6.4 2.7M8.6 15.4c1-.9 2.1-1.4 3.4-1.4s2.4.5 3.4 1.4" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round"/><circle cx="12" cy="19" r="1.45" fill="currentColor"/></symbol>
+  <symbol id="i-bluetooth" viewBox="0 0 24 24"><path d="M12 2.4v19.2l5.6-4.8L7 7.2M12 12l5.6-4.8M12 12 7 16.8" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.4 9.2h17.2M3.4 14.8h17.2M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9s1.2-6.5 3.6-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.4" y="10" width="15.2" height="10.8" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15.3" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="1.7" y="7" width="18.1" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="4.2" y="9.5" width="10.5" height="5" rx="1" fill="currentColor"/><path d="M21.5 10.1v3.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M9.4 1.05c-.41-1.4-2.39-1.4-2.8 0l-.1.34A1.46 1.46 0 0 1 4.4 2.26l-.31-.17c-1.28-.7-2.68.7-1.98 1.99l.17.31c.44.82.02 1.84-.88 2.1l-.34.1c-1.4.42-1.4 2.4 0 2.82l.34.1c.9.26 1.32 1.28.88 2.1l-.17.31c-.7 1.28.7 2.68 1.98 1.99l.31-.17c.82-.44 1.84-.02 2.1.88l.1.34c.41 1.4 2.39 1.4 2.8 0l.1-.34c.26-.9 1.28-1.32 2.1-.88l.31.17c1.28.7 2.68-.7 1.98-1.99l-.17-.31a1.46 1.46 0 0 1 .88-2.1l.34-.1c1.4-.42 1.4-2.4 0-2.82l-.34-.1a1.46 1.46 0 0 1-.88-2.1l.17-.31c.7-1.28-.7-2.68-1.98-1.99l-.31.17a1.46 1.46 0 0 1-2.1-.88zM8 10.93a2.93 2.93 0 1 1 0-5.86 2.93 2.93 0 0 1 0 5.86z" fill="currentColor"/></symbol>
+  <symbol id="i-accessibility" viewBox="0 0 24 24"><circle cx="12" cy="4.4" r="2.15" fill="currentColor"/><path d="M4.2 8.1c2.6-.8 5.2-1.2 7.8-1.2s5.2.4 7.8 1.2M12 7.2v5.4M12 12.6l-3.2 8M12 12.6l3.2 8" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round"/></symbol>
+  <symbol id="i-appearance" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.3a8.7 8.7 0 0 1 0 17.4z" fill="currentColor"/></symbol>
+  <symbol id="i-siri" viewBox="0 0 24 24"><path d="m12 2.6 1.9 5.5L19.4 10l-5.5 1.9L12 17.4l-1.9-5.5L4.6 10l5.5-1.9z" fill="currentColor"/><circle cx="18.7" cy="18" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="2.5" y="4.2" width="19" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 20.2h6M12 17v3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-display" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1" fill="currentColor"/><path d="M12 1.9v2.4M12 19.7v2.4M1.9 12h2.4M19.7 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-menubar" viewBox="0 0 24 24"><rect x="2.4" y="4.2" width="19.2" height="15.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.4 8.6h19.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="5.3" cy="6.4" r="0.8" fill="currentColor"/><circle cx="7.8" cy="6.4" r="0.8" fill="currentColor"/></symbol>
+  <symbol id="i-spotlight" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.4" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="m15.4 15.4 5 5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+  <symbol id="i-wallpaper" viewBox="0 0 24 24"><rect x="2.6" y="4" width="18.8" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.2" cy="9.2" r="1.7" fill="currentColor"/><path d="m4.5 17.8 5.1-5.2 3.2 3.2 2.5-2.7 4.2 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.2 17.5h11.6l-1.4-2.2V10a4.4 4.4 0 0 0-8.8 0v5.3z" fill="currentColor"/><path d="M9.7 18.8a2.4 2.4 0 0 0 4.6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.2v5.6h3.8L13.6 20V4L7.8 9.2z" fill="currentColor"/><path d="M16.3 8.2a5.4 5.4 0 0 1 0 7.6M18.9 5.7a9 9 0 0 1 0 12.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.3 14.7A8.8 8.8 0 0 1 9.3 3.7a8.8 8.8 0 1 0 11 11z" fill="currentColor"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6.6 2.8h10.8M6.6 21.2h10.8M7.8 2.8v3.4c0 1.6 1.4 3.1 4.2 5.8-2.8 2.7-4.2 4.2-4.2 5.8v3.4M16.2 2.8v3.4c0 1.6-1.4 3.1-4.2 5.8 2.8 2.7 4.2 4.2 4.2 5.8v3.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 11V5.9a1.7 1.7 0 0 1 3.4 0V11m0-4.5a1.7 1.7 0 0 1 3.4 0V11m0-3.2a1.7 1.7 0 0 1 3.4 0v5.7c0 4.6-3 7.7-7.2 7.7-2 0-3.5-.7-4.8-2.2L3.7 15a1.75 1.75 0 0 1 2.6-2.3L8 14.4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M12 3.3c-4.8 0-8.7 3.9-8.7 8.7M12 6.2a5.8 5.8 0 0 1 5.8 5.8M12 9.1a2.9 2.9 0 0 1 2.9 2.9c0 3.2-.6 5.7-1.7 8M9.1 12a2.9 2.9 0 0 1 2.9-2.9M6.2 12a5.8 5.8 0 0 1 5.8-5.8M6.2 15.2c.1 2-.5 3.8-1.5 5.2M9.1 12c0 3.6-.3 6.7-1.5 9.3M14.9 21.3c1.1-2.7 1.7-5.8 1.7-9.3M17.8 17.8c-.2 1.3-.6 2.6-1.2 3.8" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.2" cy="8.2" r="3.3" fill="currentColor"/><path d="M2.8 19.1c0-3.4 2.9-5.5 6.4-5.5s6.4 2.1 6.4 5.5" fill="currentColor"/><circle cx="17.2" cy="8.8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16.4 13.8c2.8.1 4.8 1.9 4.8 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 12v1.3a2.8 2.8 0 0 0 5.6 0V12a9.1 9.1 0 1 0-4.2 7.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.36 1.43c0 1.14-.42 2.2-1.26 3.06-.99 1.02-2.14 1.61-3.38 1.51-.15-1.09.42-2.24 1.23-3.05.9-.91 2.33-1.58 3.41-1.52zM20.94 17.1c-.55 1.27-.82 1.84-1.53 2.96-.99 1.56-2.38 3.5-4.11 3.51-1.53.02-1.92-.99-4-.98-2.07.01-2.5 1-4.03.98-1.73-.02-3.05-1.77-4.04-3.33-2.77-4.36-3.06-9.48-1.35-12.2 1.21-1.93 3.13-3.06 4.93-3.06 1.83 0 2.98 1 4.5 1 1.47 0 2.37-1 4.49-1 1.61 0 3.31.88 4.52 2.39-3.97 2.17-3.32 7.84.62 9.73z" fill="currentColor"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.3" y="4.6" width="15.4" height="11" rx="1.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.2 18.6h19.6l-1.5 2H3.7z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-update" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17.7 2.9v3.9h-3.9M6.3 21.1v-3.9h3.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-storage" viewBox="0 0 24 24"><rect x="3" y="3.8" width="18" height="7.2" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="18" height="7.2" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="7.4" r="1" fill="currentColor"/><circle cx="7" cy="16.6" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-airdrop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.6 7.6a6.2 6.2 0 0 0 0 8.8M16.4 7.6a6.2 6.2 0 0 1 0 8.8M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.2" cy="8.2" r="4.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m11.4 11.4 8.3 8.3M16.2 16.2l2.1-2.1M18.9 18.9l2-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6.6V12l3.9 2.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.4 6.3h11.2M8.4 12h11.2M8.4 17.7h11.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="4.4" cy="6.3" r="1.2" fill="currentColor"/><circle cx="4.4" cy="12" r="1.2" fill="currentColor"/><circle cx="4.4" cy="17.7" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15.2V3.6M8.3 7.3 12 3.6l3.7 3.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 11.2H4.6v9.2h14.8v-9.2h-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-startup" viewBox="0 0 24 24"><rect x="3.2" y="5" width="17.6" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.3" fill="currentColor"/><path d="M6.8 12H5M19 12h-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-timemachine" viewBox="0 0 24 24"><path d="M4.4 8.3A8.6 8.6 0 1 1 3.4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4.4 3.9v4.4H8.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.1V12l3.5 2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="window">
+
+  <div class="titlebar">
+    <div class="traffic-lights" aria-hidden="true">
+      <span class="traffic traffic--red"></span>
+      <span class="traffic traffic--yellow"></span>
+      <span class="traffic traffic--green"></span>
+    </div>
+  </div>
+
+  <aside class="sidebar" aria-label="Categorias de Ajustes">
+    <div class="sidebar-scroll">
+      <div class="sidebar-search" role="search">
+        <svg><use href="#i-search"/></svg>
+        <span>Buscar</span>
+      </div>
+
+      <div class="account">
+        <span class="account-avatar">GP</span>
+        <span class="account-copy">
+          <span class="account-name">Gabriel Padreca Nicoletti</span>
+          <span class="account-sub">Conta Apple</span>
+        </span>
+      </div>
+
+      <button class="nav-row nav-row--family" type="button">
+        <span class="ico ico--blue"><svg><use href="#i-users"/></svg></span>
+        <span>Família</span>
+      </button>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <button class="nav-row" type="button">
+            <span class="ico ico--blue"><svg><use href="#i-wifi"/></svg></span>
+            <span>Wi-Fi</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--blue"><svg><use href="#i-bluetooth"/></svg></span>
+            <span>Bluetooth</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--blue"><svg><use href="#i-globe"/></svg></span>
+            <span>Rede</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--blue"><svg><use href="#i-lock"/></svg></span>
+            <span>VPN</span>
+          </button>
+          <button class="nav-row" type="button" data-nav="bateria">
+            <span class="ico ico--battery"><svg><use href="#i-battery"/></svg></span>
+            <span>Bateria</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-row is-selected" type="button" data-nav="geral">
+            <span class="ico ico--gray"><svg><use href="#i-gear"/></svg></span>
+            <span>Geral</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--blue"><svg><use href="#i-accessibility"/></svg></span>
+            <span>Acessibilidade</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--gray"><svg><use href="#i-appearance"/></svg></span>
+            <span>Aparência</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--siri"><svg><use href="#i-siri"/></svg></span>
+            <span>Apple Intelligence e Siri</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--blue"><svg><use href="#i-desktop"/></svg></span>
+            <span>Área de Trabalho e Dock</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--blue"><svg><use href="#i-display"/></svg></span>
+            <span>Telas</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--gray"><svg><use href="#i-menubar"/></svg></span>
+            <span>Barra de Menus</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--gray"><svg><use href="#i-spotlight"/></svg></span>
+            <span>Spotlight</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--wallpaper"><svg><use href="#i-wallpaper"/></svg></span>
+            <span>Papel de Parede</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--red"><svg><use href="#i-bell"/></svg></span>
+            <span>Notificações</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--pink"><svg><use href="#i-sound"/></svg></span>
+            <span>Som</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--indigo"><svg><use href="#i-moon"/></svg></span>
+            <span>Foco</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--purple"><svg><use href="#i-hourglass"/></svg></span>
+            <span>Tempo de Uso</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--dark"><svg><use href="#i-lock"/></svg></span>
+            <span>Tela de Bloqueio</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--blue"><svg><use href="#i-hand"/></svg></span>
+            <span>Privacidade e Segurança</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--pink"><svg><use href="#i-fingerprint"/></svg></span>
+            <span>Touch ID e Senha</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--gray"><svg><use href="#i-users"/></svg></span>
+            <span>Usuários e Grupos</span>
+          </button>
+          <button class="nav-row" type="button">
+            <span class="ico ico--blue"><svg><use href="#i-at"/></svg></span>
+            <span>Contas da Internet</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </aside>
+
+  <header class="pane-toolbar">
+      <div class="nav-controls">
+        <button class="toolbar-nav" id="toolbarBack" type="button" aria-label="Voltar"><svg><use href="#i-back"/></svg></button>
+        <button class="toolbar-nav" id="toolbarForward" type="button" aria-label="Avançar" disabled><svg><use href="#i-forward"/></svg></button>
+      </div>
+      <h1 class="pane-title" id="paneTitle">Geral</h1>
+  </header>
+
+  <main class="pane-scroll" id="paneScroll">
+
+      <!-- Geral -->
+      <section class="view is-active" data-view="geral" aria-label="Geral">
+        <div class="pane-inner pane-inner--hub">
+          <div class="hub-hero">
+            <span class="hub-icon" aria-hidden="true"><svg><use href="#i-gear"/></svg></span>
+            <h2>Geral</h2>
+            <p>Gerencie a configuração geral e as preferências do Mac, como atualizações de software, idioma do dispositivo, AirDrop e mais.</p>
+          </div>
+
+          <div class="hub-list">
+            <button class="hub-row" type="button" data-nav="sobre">
+              <span class="hub-row-icon"><svg><use href="#i-laptop"/></svg></span>
+              <span class="hub-row-label">Sobre</span>
+              <span class="chevron"><svg><use href="#i-chevron"/></svg></span>
+            </button>
+            <button class="hub-row" type="button">
+              <span class="hub-row-icon"><svg><use href="#i-update"/></svg></span>
+              <span class="hub-row-label">Atualização de Software</span>
+              <span class="chevron"><svg><use href="#i-chevron"/></svg></span>
+            </button>
+            <button class="hub-row" type="button">
+              <span class="hub-row-icon"><svg><use href="#i-storage"/></svg></span>
+              <span class="hub-row-label">Armazenamento</span>
+              <span class="chevron"><svg><use href="#i-chevron"/></svg></span>
+            </button>
+            <button class="hub-row" type="button" data-nav="garantia">
+              <span class="hub-row-icon hub-row-icon--apple"><svg><use href="#i-apple"/></svg></span>
+              <span class="hub-row-label">AppleCare e Garantia</span>
+              <span class="chevron"><svg><use href="#i-chevron"/></svg></span>
+            </button>
+            <button class="hub-row" type="button">
+              <span class="hub-row-icon"><svg><use href="#i-airdrop"/></svg></span>
+              <span class="hub-row-label">AirDrop e Continuidade</span>
+              <span class="chevron"><svg><use href="#i-chevron"/></svg></span>
+            </button>
+            <button class="hub-row" type="button">
+              <span class="hub-row-icon"><svg><use href="#i-key"/></svg></span>
+              <span class="hub-row-label">Preenchimento Automático e Senhas</span>
+              <span class="chevron"><svg><use href="#i-chevron"/></svg></span>
+            </button>
+            <button class="hub-row" type="button">
+              <span class="hub-row-icon"><svg><use href="#i-clock"/></svg></span>
+              <span class="hub-row-label">Data e Hora</span>
+              <span class="chevron"><svg><use href="#i-chevron"/></svg></span>
+            </button>
+            <button class="hub-row" type="button">
+              <span class="hub-row-icon"><svg><use href="#i-globe"/></svg></span>
+              <span class="hub-row-label">Idioma e Região</span>
+              <span class="chevron"><svg><use href="#i-chevron"/></svg></span>
+            </button>
+            <button class="hub-row" type="button">
+              <span class="hub-row-icon"><svg><use href="#i-list"/></svg></span>
+              <span class="hub-row-label">Itens de Início e Extensões</span>
+              <span class="chevron"><svg><use href="#i-chevron"/></svg></span>
+            </button>
+            <button class="hub-row" type="button">
+              <span class="hub-row-icon"><svg><use href="#i-share"/></svg></span>
+              <span class="hub-row-label">Compartilhamento</span>
+              <span class="chevron"><svg><use href="#i-chevron"/></svg></span>
+            </button>
+            <button class="hub-row" type="button">
+              <span class="hub-row-icon"><svg><use href="#i-startup"/></svg></span>
+              <span class="hub-row-label">Disco de Inicialização</span>
+              <span class="chevron"><svg><use href="#i-chevron"/></svg></span>
+            </button>
+            <button class="hub-row" type="button">
+              <span class="hub-row-icon"><svg><use href="#i-timemachine"/></svg></span>
+              <span class="hub-row-label">Time Machine</span>
+              <span class="chevron"><svg><use href="#i-chevron"/></svg></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sobre -->
+      <section class="view" data-view="sobre" aria-label="Sobre">
+        <div class="pane-inner">
+          <div class="about-hero">
+            <div class="device-art" aria-hidden="true">
+              <div class="device-screen"><span class="device-notch"></span></div>
+              <div class="device-base"></div>
+            </div>
+            <h2>MacBook Air de Padreca</h2>
+            <p>MacBook Air 13,6" · Chip Apple M5</p>
+          </div>
+
+          <section class="settings-section">
+            <div class="group-card">
+              <div class="setting-row">
+                <span class="row-copy"><span class="row-title">Nome</span></span>
+                <span class="setting-value">MacBook Air de Padreca</span>
+              </div>
+              <div class="setting-row">
+                <span class="row-copy"><span class="row-title">Chip</span></span>
+                <span class="setting-value">Apple M5</span>
+              </div>
+              <div class="setting-row">
+                <span class="row-copy"><span class="row-title">Memória</span></span>
+                <span class="setting-value">16 GB</span>
+              </div>
+              <div class="setting-row">
+                <span class="row-copy"><span class="row-title">Número de Série</span></span>
+                <span class="setting-value setting-value--mono">**********</span>
+              </div>
+              <div class="setting-row">
+                <span class="row-copy"><span class="row-title">Garantia Limitada</span></span>
+                <span class="setting-value">Expira em 17 de dezembro de 2026</span>
+                <button class="details-button" type="button" data-nav="garantia">Detalhes...</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-section">
+            <h3 class="section-title">macOS</h3>
+            <div class="group-card">
+              <div class="setting-row">
+                <span class="row-copy"><span class="row-title">macOS Tahoe</span></span>
+                <span class="setting-value">Versão 26.3.2</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-section">
+            <h3 class="section-title">Armazenamento</h3>
+            <div class="group-card">
+              <div class="setting-row">
+                <span class="row-copy"><span class="row-title">Macintosh HD</span></span>
+                <span class="setting-value">512 GB</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Bateria -->
+      <section class="view" data-view="bateria" aria-label="Bateria" hidden>
+        <div class="pane-inner">
+          <div class="battery-hero group-card">
+            <div class="battery-graphic" aria-hidden="true">
+              <span class="battery-graphic-fill"></span>
+              <span class="battery-graphic-cap"></span>
+            </div>
+            <div class="battery-copy">
+              <div class="battery-percent">80%</div>
+              <div class="battery-sub">Bateria · 5h 12min restantes</div>
+              <div class="battery-state">Não está carregando</div>
+            </div>
+          </div>
+
+          <section class="settings-section">
+            <h3 class="section-title">Saúde da Bateria</h3>
+            <div class="group-card">
+              <div class="setting-row">
+                <span class="row-copy"><span class="row-title">Saúde da Bateria</span></span>
+                <span class="setting-value">Normal</span>
+              </div>
+              <div class="setting-row">
+                <span class="row-copy"><span class="row-title">Capacidade Máxima</span></span>
+                <span class="setting-value">96%</span>
+              </div>
+              <div class="setting-row">
+                <span class="row-copy"><span class="row-title">Número de Ciclos</span></span>
+                <span class="setting-value">58</span>
+              </div>
+              <div class="setting-row">
+                <span class="row-copy"><span class="row-title">Condição</span></span>
+                <span class="setting-value">Normal</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-section">
+            <h3 class="section-title">Energia</h3>
+            <div class="group-card">
+              <div class="setting-row">
+                <span class="row-copy"><span class="row-title">Modo de Baixa Energia</span></span>
+                <span class="setting-value setting-value--on">Ativado</span>
+              </div>
+              <div class="setting-row">
+                <span class="row-copy"><span class="row-title">Fonte de Energia</span></span>
+                <span class="setting-value">Bateria</span>
+              </div>
+              <div class="setting-row">
+                <span class="row-copy"><span class="row-title">Tempo Restante</span></span>
+                <span class="setting-value">5h 12min</span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </section>
+
+      <!-- AppleCare e Garantia: lista -->
+      <section class="view" data-view="garantia" aria-label="AppleCare e Garantia" hidden>
+        <div class="pane-inner">
+          <div class="coverage-header">
+            <span class="applecare-icon applecare-icon--large"><svg><use href="#i-apple"/></svg></span>
+            <div class="coverage-header-copy">
+              <h2>AppleCare e Garantia</h2>
+              <p>Veja o status da cobertura de todos os seus dispositivos e adquira cobertura para dispositivos elegíveis.</p>
+            </div>
+          </div>
+
+          <section class="settings-section settings-section--coverage">
+            <h3 class="section-title">Este Dispositivo</h3>
+            <div class="group-card">
+              <button class="setting-row setting-row--button setting-row--device" type="button" data-nav="garantia-detalhe">
+                <span class="device-row-icon"><svg><use href="#i-laptop"/></svg></span>
+                <span class="row-copy">
+                  <span class="row-title">MacBook Air de Padreca</span>
+                  <span class="row-sub">Garantia Limitada</span>
+                </span>
+                <span class="chevron"><svg><use href="#i-chevron"/></svg></span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- AppleCare e Garantia: detalhe -->
+      <section class="view" data-view="garantia-detalhe" aria-label="Detalhes da garantia" hidden>
+        <div class="pane-inner">
+          <h2 class="coverage-device-name">MacBook Air de Padreca</h2>
+
+          <div class="coverage-device">
+            <span class="device-row-icon device-row-icon--large"><svg><use href="#i-laptop"/></svg></span>
+            <div class="coverage-device-copy">
+              <div class="coverage-label">Este Dispositivo</div>
+              <div class="coverage-device-title">MacBook Air 13,6"</div>
+              <div class="coverage-serial">Número de Série: **********</div>
+            </div>
+          </div>
+
+          <div class="warranty-block">
+            <div class="warranty-heading">
+              <span class="applecare-icon applecare-icon--detail"><svg><use href="#i-apple"/></svg></span>
+              <span>Garantia Limitada</span>
+            </div>
+            <p class="warranty-expiry">Expira em 17 de dezembro de 2026</p>
+            <p class="warranty-covered">Seu dispositivo tem cobertura para:</p>
+            <ul class="coverage-list">
+              <li><svg><use href="#i-check"/></svg><span>Serviço de Hardware</span></li>
+              <li><svg><use href="#i-check"/></svg><span>Chat e Suporte por Telefone</span></li>
+            </ul>
+            <button class="inline-link" type="button">Saiba mais sobre os benefícios…</button>
+          </div>
+
+          <button class="support-row" type="button">
+            <span>Obter Suporte na Web</span>
+            <svg><use href="#i-arrow-ne"/></svg>
+          </button>
+
+          <div class="legal-copy">
+            <p>
+              O serviço é regido pelos termos e condições específicos do AppleCare e está limitado às opções de serviço disponíveis no país onde o serviço é solicitado. As opções de serviço, a disponibilidade de peças e os tempos de resposta podem variar. O status e a data de expiração da cobertura são estimados. Sua garantia é a mesma, independentemente de você registrar ou não.
+              <button class="inline-link" type="button">Saiba mais sobre as informações de cobertura da Apple para seu produto…</button>
+            </p>
+            <p>
+              Importante: os benefícios da Garantia Limitada e do AppleCare da Apple são adicionais aos direitos previstos na legislação de defesa do consumidor. Se você acredita que tem uma reclamação válida com base na legislação de defesa do consumidor, entre em contato conosco.
+              <button class="inline-link" type="button">Veja detalhes…</button>
+            </p>
+          </div>
+
+          <div class="detail-actions">
+            <button class="done-button" type="button" data-nav="garantia">Concluído</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
